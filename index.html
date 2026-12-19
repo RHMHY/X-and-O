@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a13">
+  <title>AIR//PLAY — X & O</title>
+  <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon/ic.png">
+<link rel="apple-touch-icon"
+      href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient blue-glow"></div>
+  <div class="ambient orange-glow"></div>
+  <div class="ambient purple-glow"></div>
+  <div class="noise"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome"><span class="brand-icon">A</span><span>AIR<span class="brand-slash">//</span>PLAY</span></a>
+      <span class="top-label"><i></i> THE STREET GAME SERIES</span>
+    </header>
+
+    <!-- FRONT PAGE / MODE SELECT -->
+    <section class="page home-page active" id="homePage">
+      <div class="home-copy">
+        <div class="eyebrow"><span>WELCOME TO THE COURT</span><b></b> EST. 2026</div>
+        <h1>WHO'S<br>YOUR <em>RIVAL</em><span>.</span></h1>
+        <p class="lead">Bring a friend. Challenge the machine.<br>Every move makes a statement.</p>
+      </div>
+
+      <div class="mode-area">
+        <div class="mode-heading"><span>CHOOSE YOUR GAME MODE</span><span>SELECT 01 / 02</span></div>
+        <button class="mode-card friend-mode" id="friendMode">
+          <span class="mode-number">01</span>
+          <span class="mode-art friend-art"><b>X</b><i>VS</i><b>O</b></span>
+          <span class="mode-text"><strong>PLAY WITH FRIENDS</strong><small>Two players · One device · Take turns</small></span>
+          <span class="mode-arrow">↗</span>
+        </button>
+        <button class="mode-card ai-mode" id="aiMode">
+          <span class="mode-number">02</span>
+          <span class="mode-art ai-art"><b>J</b><i class="pulse-ring"></i></span>
+          <span class="mode-text"><strong>PLAY WITH JARVIS</strong><small>Challenge the AI · Think fast · Play smart</small></span>
+          <span class="mode-arrow">↗</span>
+        </button>
+      </div>
+
+      <div class="home-bottom">
+        <div class="mini-note"><span class="note-dot"></span> SAME BOARD. DIFFERENT BATTLES.</div>
+        <div class="mini-note">X <i>VS</i> O <span class="note-sep">/</span> TIC-TAC-TOE</div>
+      </div>
+    </section>
+
+    <!-- GAME PAGE -->
+    <section class="page game-page" id="gamePage">
+      <div class="game-head">
+        <button class="back-button" id="backButton">← <span>BACK TO MODES</span></button>
+        <div class="game-mode-tag" id="gameModeTag">FRIEND MATCH</div>
+      </div>
+
+      <div class="game-title-row">
+        <div>
+          <div class="eyebrow"><span>THE COURT IS YOURS</span><b></b> ROUND <span id="roundNumber">01</span></div>
+          <h2>MAKE YOUR <em>MOVE</em><span>.</span></h2>
+        </div>
+        <div class="game-stamp"><small>PLAY</small><b>WITH<br>STYLE</b><small>001</small></div>
+      </div>
+
+      <div class="game-layout">
+        <aside class="player-card player-x active" id="playerXCard">
+          <div class="player-card-top"><span class="symbol x-symbol">X</span><span class="player-role" id="xRole">PLAYER ONE</span></div>
+          <strong class="player-name" id="xName">NIKE AIR</strong>
+          <small class="player-kind">CROSS PLAYER</small>
+          <div class="score"><b id="xScore">0</b><span>WINS</span></div>
+          <div class="card-accent"></div>
+        </aside>
+
+        <section class="arena">
+          <div class="arena-top"><span>THE PLAYING FIELD</span><span>NO EASY WINS</span></div>
+          <div class="turn-pill" id="status" aria-live="polite"><i></i> YOUR MOVE <b>— X</b></div>
+          <div class="board-frame">
+            <div class="board" id="board" role="group" aria-label="Tic tac toe board">
+              <button class="cell" data-index="0" aria-label="Position 1"></button>
+              <button class="cell" data-index="1" aria-label="Position 2"></button>
+              <button class="cell" data-index="2" aria-label="Position 3"></button>
+              <button class="cell" data-index="3" aria-label="Position 4"></button>
+              <button class="cell" data-index="4" aria-label="Position 5"></button>
+              <button class="cell" data-index="5" aria-label="Position 6"></button>
+              <button class="cell" data-index="6" aria-label="Position 7"></button>
+              <button class="cell" data-index="7" aria-label="Position 8"></button>
+              <button class="cell" data-index="8" aria-label="Position 9"></button>
+            </div>
+            <div class="board-foot"><span>01 — 09</span><span>AIR//PLAY ARENA</span><span>EST. 2026</span></div>
+          </div>
+          <div class="actions">
+            <button class="primary-button" id="playAgain">↻ &nbsp; PLAY AGAIN</button>
+            <button class="reset-button" id="resetScores">RESET SCORE</button>
+          </div>
+        </section>
+
+        <aside class="player-card player-o" id="playerOCard">
+          <div class="player-card-top"><span class="symbol o-symbol">O</span><span class="player-role" id="oRole">PLAYER TWO</span></div>
+          <strong class="player-name" id="oName">YOUR FRIEND</strong>
+          <small class="player-kind" id="oKind">CIRCLE PLAYER</small>
+          <div class="score"><b id="oScore">0</b><span>WINS</span></div>
+          <div class="card-accent"></div>
+        </aside>
+      </div>
+      <div class="game-footer"><span>AIR//PLAY <b>© 2026</b></span><span>PLAY SMART. STAY FRESH.</span><span>X <i>VS</i> O</span></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="nameModal" aria-hidden="true">
+    <div class="name-modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-kicker">FRIEND MATCH / LOCAL</div>
+      <h3>WHO'S <em>PLAYING?</em></h3>
+      <p>Pass the device after each turn. Both players play on the same screen.</p>
+      <label for="friendName">FRIEND'S NAME</label>
+      <input id="friendName" type="text" maxlength="16" placeholder="Enter your friend's name" autocomplete="off">
+      <button class="primary-button modal-start" id="startFriend">LET'S PLAY ↗</button>
+    </div>
+  </div>
+
+  <div class="result-overlay" id="resultOverlay" aria-hidden="true">
+    <div class="result-box">
+      <div class="result-kicker">MATCH RESULT</div>
+      <strong id="resultTitle">YOU WIN.</strong>
+      <p id="resultText">Great game.</p>
+      <button class="primary-button" id="resultAgain">REMATCH ↗</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("AIR//PLAY App Ready!");
+      })
+      .catch(error => {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
